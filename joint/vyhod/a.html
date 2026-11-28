@@ -69,7 +69,7 @@
 <body class="min-h-screen flex flex-col justify-between selection:bg-m3-primary selection:text-white">
 
     <!-- Основная шапка (Однотонная, скрывается при скролле) -->
-    <header id="main-header" class="sticky top-0 z-40 bg-m3-surface border-b border-m3-outline/10 transition-transform duration-300 ease-in-out">
+    <header class="sticky top-0 z-40 bg-m3-surface border-b border-m3-outline/10 transition-colors">
         <div class="max-w-6xl mx-auto px-4 py-3 sm:py-4 flex items-center justify-between gap-4">
             
             <!-- Логотип и Название -->
@@ -419,23 +419,7 @@
             setTheme(currentTheme);
         });
 
-        // 2. Header Hide on Scroll Script
-        let lastScrollY = window.scrollY;
-        const header = document.getElementById('main-header');
-
-        window.addEventListener('scroll', () => {
-            const currentScrollY = window.scrollY;
-
-            // Скрываем только если отскроллили ниже 50px и двигаемся вниз
-            if (currentScrollY > lastScrollY && currentScrollY > 50) {
-                header.classList.add('-translate-y-full');
-            } else {
-                header.classList.remove('-translate-y-full');
-            }
-            lastScrollY = currentScrollY;
-        });
-
-        // 3. Tool Tabs Switcher
+        // 2. Tool Tabs Switcher
         function switchTool(toolId) {
             document.querySelectorAll('.tool-content').forEach(el => el.classList.add('hidden'));
             
@@ -452,7 +436,7 @@
             }
         }
 
-        // 4. Copy Helper with Toast
+        // 3. Copy Helper with Toast
         function copyText(text) {
             if (navigator.clipboard) {
                 navigator.clipboard.writeText(text);
